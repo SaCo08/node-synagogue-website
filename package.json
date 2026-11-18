@@ -1,0 +1,16 @@
+{
+    "name": "node-synagogue-website",
+    "version": "1.0.0",
+    "keywords": [
+        "util",
+        "functional",
+        "server",
+        "client",
+        "browser"
+    ],
+    "author": "saroo",
+    "contributors": [],
+    "dependencies": {
+        "mysql": "^2.18.1"
+    }
+}
