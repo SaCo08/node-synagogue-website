@@ -7,7 +7,9 @@ app.set("view engine", "pug");
 app.route('/').get(function(req, res)
 {
    res.render('index', {
-       title: 'Home'
+       title: 'Home',
+       content: 'Welcome to our shul website! Here you can view our minyan schedules and information about our shul.'
+       + 'Login or create your account to access your member information, view pledges and donations, and sign up for upcoming events.'
    }); 
 });
 
@@ -15,7 +17,8 @@ app.route('/').get(function(req, res)
 app.route('/Register').get(function(req, res)
 {
    res.render('index', {
-       title: 'Register'
+       title: 'Register',
+       content: 'Please fill in the form to Register as a member to our Shul.'
    }); 
 });
 
@@ -23,7 +26,8 @@ app.route('/Register').get(function(req, res)
 app.route('/See_Members').get(function(req, res)
 {
    res.render('index', {
-       title: 'See Members'
+       title: 'See Members',
+       content: 'Here, you can see other members of our Shul!'
    }); 
 });
 
@@ -31,7 +35,8 @@ app.route('/See_Members').get(function(req, res)
 app.route('/Contact_Us').get(function(req, res)
 {
    res.render('index', {
-       title: 'Contact Us'
+       title: 'Contact Us',
+       content: 'Please use this form to send us questions or comments.'
    }); 
 });
 

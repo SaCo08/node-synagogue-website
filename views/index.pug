@@ -3,18 +3,24 @@
 html
     head
         title ShulFlow
-        link(rel="stylesheet", href="/style.css")
+        link(rel="stylesheet", href="/style.css?v=2")
+        link(rel="icon", type="image/png", href="/ShulFlow logo.png")
     body
+        header.site-header
+        img.site-logo(src="/ShulFlow logo.png", alt="ShulFlow Logo")
         h1 ShulFlow
 
-        nav
-            a(href="/") Home
-            |
-            a(href="/Register") Register
-            |
-            a(href="/See_Members") See Members
-            |
-            a(href="/Contact_Us") Contact Us
+        nav.site-menu
+            ul
+                li
+                  a.header-links(href="/") Home
+                li
+                  a.header-links(href="/Register") Register
+                li
+                  a.header-links(href="/See_Members") See Members
+                li
+                  a.header-links(href="/Contact_Us") Contact Us
 
-        h2= title
-        p= content
+        main.main-content
+            h2= title
+            p= content
