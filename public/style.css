@@ -17,8 +17,7 @@ body {
 /* Header */
 .site-header {
     background-color: white;
-    padding-top: 12px;
-    border-bottom: 4px solid #00a9c7;
+    text-align: center;
 
 
 }
@@ -32,6 +31,8 @@ body {
 .site-logo {
     width: 200px;
     height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
 
@@ -46,8 +47,8 @@ body {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    /*display: flex;*/
-    /*justify-content: center;*/
+    display: flex;
+    justify-content: center;
 }
 
 
@@ -98,26 +99,6 @@ h2 {
 /* General links */
 a {
     color: #0878bd;
-}
-
-
-/* Footer */
-.site-footer {
-    background-color: #073b7a;
-    color: white;
-    text-align: center;
-    padding: 18px;
-    margin-top: 350px;
-}
-
-
-/* Footer links */
-.site-footer a {
-    color: #53d1df;
-}
-
-.site-footer a:hover {
-    color: white;
 }
 
 /* All pages with forms */
@@ -237,66 +218,10 @@ body.forms-page .forms .submit-button, .contact-form .submit-button {
 }
 
 
-/* Slide Show */
-.rslides {
-  position: relative;
-  list-style: none;
-  overflow: hidden;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-}
-
-.rslides li {
-  -webkit-backface-visibility: hidden;
-  position: absolute;
-  display: none;
-  width: 100%;
-  left: 0;
-  top: 0;
-}
-
-.rslides li:first-child {
-  position: relative;
-  display: block;
-  float: left;
-}
-
-.rslides img {
-  display: block;
-  height: auto;
-  float: left;
-  width: 100%;
-  border: 0;
-}
-
-
 /* Contact Us form */
 
 .contact-form {
     max-width: 550px;
     width: 100%;
     box-sizing: border-box;
-}
-
-/* SlimMenu colors */
-.site-menu ul.slimmenu li {
-    background-color: #073b7a;
-}
-
-.site-menu ul.slimmenu li a {
-    color: white;
-}
-
-.site-menu ul.slimmenu li a:hover {
-    background-color: #00a9c7;
-    color: #073b7a;
-}
-
-/* SlimMenu mobile menu */
-.menu-collapser {
-    background-color: #073b7a;
-}
-.collapse-button {
-    background-color: #073b7a;
 }
