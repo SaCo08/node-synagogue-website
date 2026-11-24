@@ -1,83 +1,173 @@
 /*
  * This page connects to the databse. 
  * Then, it displays a form for the user to fill in and saves the submitted information to the database. 
- * Finally, it displays all information from that table on the page.
+ * Finally, it displays first and last names from that table on the page.
 */
 
 // Import needed modules
 var http = require('http');
 var fs = require('fs');
-var url = require('url');
+var querystring = require('querystring');
 var mysql = require('mysql');
+var bcrypt = require('bcryptjs');
 
-// Connect to the database 
+// Connect to the existing MySQL database
 var con = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "shul_flow"
+    host: 'localhost',
+    user: 'root',
+    password: '',
+    database: 'shul_flow'
 });
-  con.connect(function(err) {
-  if (err) throw err;
-  console.log("Connected!");
-  });
-  
-// Create the server, display the form for user to fill in    
-http.createServer(function (req, res){
-   var q = url.parse(req.url, true);
-   res.writeHead(200, {'Content-type': 'text/html'});
-   fs.readFile("./register.html", function(err, data){
-       if (err){
-           res.writeHead(200, {'Content-Type': 'text/html'});
-           return res.end("404 Not Found");
-       }
-    res.write(data);       
-    if(q.pathname === "/submit"){
-        var query = q.query;
-        res.write("You have submitted:<br>");
-        res.write("Name: " + query.first_name + " " + query.last_name);
-        res.write("<br>Email Address: " + query.email);
-        res.write("<br>Telephone Number: " + query.tel);
-        res.write("<br>Account Password: " + query.password);
-        res.write("<br>Membership Type: " + query.membership_type_id);
-        res.write("<br>Nusach Type: " + query.nusach_type);
-        res.write("<br>You agreed to receive email communications from our admins.");
-        
-        // Save the submitted information in the database 
-        var sql2 = "INSERT INTO user_info(first_name, last_name, email, tel, password, membership_type_id, nusach_id)"
-                + " VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-        con.query(sql2, [
-            query.first_name,
-            query.last_name,
-            query.email,
-            query.tel,
-            query.password,
-            query.membership_type_id,
-            query.nusach_id
-        ],function (err, result) {
-        if (err) throw err;
-        console.log("Added to the Database ");
+con.connect(function(err) {
+    if (err) throw err;
+    console.log('Connected to shul_flow!');
+});
+
+// Prevent HTML code in names from being displayed as HTML
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char];
+    });
+}
+
+// Display the registration form and community members
+function showRegistrationAndMembers(res) {
+
+    fs.readFile('./register.html', 'utf8', function(err, html) {
+
+        if (err) {
+            res.writeHead(500, {'Content-Type': 'text/plain'});
+            return res.end('Could not find register.html.');
+        }
+
+        // Get member names from the database
+        var sql = 'SELECT first_name, last_name FROM user_info ORDER BY last_name, first_name';
+
+        con.query(sql, function(err, members) {
+
+            if (err) {
+                console.log(err);
+                res.writeHead(500, {'Content-Type': 'text/plain'});
+                return res.end('Could not load members.');
+            }
+
+            var list = '<h2>Community Members</h2><ul>';
+
+            members.forEach(function(member) {
+                list += '<li>' + escapeHTML(member.first_name) +
+                        ' ' + escapeHTML(member.last_name) + '</li>';
+            });
+
+            list += '</ul>';
+
+            res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+            res.end(html.replace('</main>', list + '</main>'));
         });
-    }else{
-        console.log("Not able to save information.");
-    };
-   });
-   
-   // select the information from the databse to display it. 
-   var sql = "SELECT * FROM user_info";
-   con.query(sql, function (err, result) {
-       if (err) throw err;
-   console.log("Database Information:");
-   if (result){
-        for (var i of result){
-        res.write("First Name: " + i.first_name + "<br>Last Name: " + i.last_name +
-            "<br>Email: " + i.email + "<br>Telephone #: " + i.tel + 
-            "<br>First Name: " + i.first_name + "<br>Last Name: " + i.last_name+
-            "<br>Password: " + i.password + "<br>Membership Type: " +
-            i.membership_type_id + "<br>" + "<br>Nusach Type: " +
-            i.nusach_id+ "<br><br>") ;
-        };
-    };
-  });
-}).listen(8080);
+    });
+}
+
+// Save a new registration to the database
+function saveRegistration(form, res) {
+
+    // Check required fields and valid reference IDs
+    if (!form.first_name || !form.last_name || !form.email ||
+        !form.password ||
+        !['1', '2'].includes(form.membership_type_id) ||
+        !['1', '2', '3'].includes(form.nusach_id) ||
+        !/^[0-9]{10}$/.test(form.tel || '')) {
+
+        res.writeHead(400, {'Content-Type': 'text/plain'});
+        return res.end('Please complete all fields correctly.');
+    }
+
+    // Hash the password before saving
+    bcrypt.hash(form.password, 10, function(err, passwordHash) {
+
+        if (err) {
+            console.log(err);
+            res.writeHead(500, {'Content-Type': 'text/plain'});
+            return res.end('Could not process registration.');
+        }
+
+        // Insert new member into user_info
+        var sql =
+            'INSERT INTO user_info ' +
+            '(first_name, last_name, email, tel, password_hash, membership_type_id, nusach_id) ' +
+            'VALUES (?, ?, ?, ?, ?, ?, ?)';
+
+        var values = [
+            form.first_name.trim(),
+            form.last_name.trim(),
+            form.email.trim(),
+            form.tel,
+            passwordHash,
+            Number(form.membership_type_id),
+            Number(form.nusach_id)
+        ];
+
+        con.query(sql, values, function(err) {
+
+            if (err) {
+                console.log(err);
+
+                if (err.code === 'ER_DUP_ENTRY') {
+                    res.writeHead(409, {'Content-Type': 'text/plain'});
+                    return res.end('This email is already registered.');
+                }
+
+                res.writeHead(500, {'Content-Type': 'text/plain'});
+                return res.end('Could not save registration.');
+            }
+
+            // Reload page to show the updated member list
+            res.writeHead(303, {'Location': '/'});
+            res.end();
+        });
+    });
+}
+
+// Create the Node.js server
+http.createServer(function(req, res) {
+
+    // Show registration form and member list
+    if (req.method === 'GET' && req.url === '/') {
+        return showRegistrationAndMembers(res);
+    }
+
+    // Process a submitted registration
+    if (req.method === 'POST' && req.url === '/submit') {
+
+        var body = '';
+
+        req.on('data', function(chunk) {
+            body += chunk;
+
+            if (body.length > 10000) {
+                req.destroy();
+            }
+        });
+
+        req.on('end', function() {
+            var form = querystring.parse(body);
+            console.log('Submitted fields:', Object.keys(form));
+            console.log('Membership ID:', form.membership_type_id,
+                        'Nusach ID:', form.nusach_id);
+            saveRegistration(form, res);
+        });
+
+        return;
+    }
+
+    res.writeHead(404, {'Content-Type': 'text/plain'});
+    res.end('Page not found.');
+
+}).listen(8080, function() {
+    console.log('Module 11 server: http://localhost:8080');
+});

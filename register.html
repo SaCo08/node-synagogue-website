@@ -10,7 +10,7 @@
 
             <p>Please fill in this form to become a member of our Shul.</p>
 
-            <form action="/submit" method="get">
+            <form action="/submit" method="post">
 
                 <label for="first_name">First Name:</label><br>
                 <input type="text" name="first_name" id="first_name" required>
@@ -29,7 +29,7 @@
                     pattern="[0-9]{10}"
                     maxlength="10"
                     inputmode="numeric"
-                    title="Please enter exactly 10 digits without dashes or parentheses."
+                    title="Please enter exactly 10 digits only."
                     required>
                 <br><br>
                 
@@ -39,23 +39,23 @@
                 
                 <label for="membership_type_id">Membership Type:</label><br>
 
-                <input type="radio" name="membership_type_id" id="individual" value="Individual" required>
+                <input type="radio" name="membership_type_id" id="individual" value="1" required>
                     <label for="individual">Individual</label><br>
 
-                <input type="radio" name="membership_type_id" id="family" value="Family">
+                <input type="radio" name="membership_type_id" id="family" value="2" required>
                     <label for="family">Family</label><br>
 
                 <br><br>
 
                 <label for="nusach_type">Preferred Nusach:</label><br>
 
-                <input type="radio" name="nusach_type" id="ashkenaz" value="Ashkenaz" required>
+                <input type="radio" name="nusach_id" id="ashkenaz" value="2" required>
                     <label for="ashkenaz">Ashkenaz</label><br>
 
-                <input type="radio" name="nusach_type" id="sefard" value="Sefard">
+                <input type="radio" name="nusach_id" id="sefard" value="3">
                     <label for="sefard">Sefard</label><br>
 
-                <input type="radio" name="nusach_type" id="edot_hamizrach" value="Edot HaMizrach">
+                <input type="radio" name="nusach_id" id="edot_hamizrach" value="1">
                     <label for="edot_hamizrach">Edot HaMizrach</label><br>
 
                 <br><br>
