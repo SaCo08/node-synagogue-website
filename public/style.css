@@ -225,3 +225,13 @@ body.forms-page .forms .submit-button, .contact-form .submit-button {
     width: 100%;
     box-sizing: border-box;
 }
+
+/* Home Image */
+.home-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 15px;
+    border-radius: 12px;
+}
