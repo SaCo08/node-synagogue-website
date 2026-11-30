@@ -6,3 +6,22 @@ block content
     h1 Contact Us
      
     p Please use this form to send us questions or comments.
+
+    if successMessage
+        p(style="color: green;")= successMessage
+
+    if errorMessage
+        p(style="color: red;")= errorMessage
+
+    form.contact-form(action="/Contact_Us", method="post")
+
+        label(for="name") Name:
+        input(type="text", name="name", id="name", maxlength="100", required)
+
+        label(for="email") Email Address:
+        input(type="email", name="email", id="email", maxlength="254", required)
+
+        label(for="message") Message:
+        textarea(name="message", id="message", rows="6", maxlength="5000", required)
+
+        input.submit-button(type="submit", value="Send Message")

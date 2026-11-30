@@ -1,7 +1,12 @@
+require('dotenv').config();
+
 var express = require('express');
 var app = express();
 app.use(express.static('public'));
 app.set("view engine", "pug");
+
+var nodemailer = require('nodemailer');
+app.use(express.urlencoded({ extended: false }));
 
 // Home Page
 app.route('/').get(function(req, res)
@@ -34,6 +39,58 @@ app.route('/Contact_Us').get(function(req, res)
        title: 'Contact Us'
    }); 
 });
+
+// Contact Us Form Submission
+app.post('/Contact_Us', async function(req, res)
+{
+    var name = req.body.name;
+    var email = req.body.email;
+    var message = req.body.message;
+
+    if (!name || !email || !message) {
+        return res.render('contact_us', {
+            title: 'Contact Us',
+            errorMessage: 'Please complete all fields.'
+        });
+    }
+
+    var transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+            user: process.env.SHUL_EMAIL,
+            pass: process.env.SHUL_EMAIL_PASSWORD
+        }
+    });
+
+    var mailOptions = {
+        from: process.env.SHUL_EMAIL,
+        to: process.env.SHUL_EMAIL,
+        replyTo: email,
+        subject: 'ShulFlow Contact Us - ' + name,
+        text: 'Name: ' + name +
+              '\nEmail: ' + email +
+              '\nMessage: ' + message
+    };
+
+    try {
+        await transporter.sendMail(mailOptions);
+
+        res.render('contact_us', {
+            title: 'Contact Us',
+            successMessage: 'Your message was sent successfully!'
+        });
+    } catch (err) {
+        console.log(err);
+
+        res.render('contact_us', {
+            title: 'Contact Us',
+            errorMessage: 'Unable to send your message. Please try again.'
+        });
+    }
+});
+
+
+
 
 app.listen(8080, function() {
     console.log("Server running on port 8080");
