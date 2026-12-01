@@ -6,3 +6,17 @@ block content
     h1 Our Members
      
     p Here, you can see other members of our Shul!
+
+        table.table
+            thead
+                tr 
+                    th First Name
+                    th Last Name
+                    th Preferred Nusach
+
+            tbody
+                each member in members 
+                    tr
+                        td= member.first_name
+                        td= member.last_name
+                        td= member.nusach_type
