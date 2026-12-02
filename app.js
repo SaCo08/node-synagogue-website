@@ -8,6 +8,21 @@ app.set("view engine", "pug");
 var nodemailer = require('nodemailer');
 app.use(express.urlencoded({ extended: false }));
 
+// Connect to DB
+var mysql = require('mysql');
+
+var connect = mysql.createConnection({
+    host: "localhost",
+    user: "root",
+    password: "",
+    database: "shul_flow"
+});
+
+connect.connect(function(err) {
+    if (err) throw err;
+    console.log("Connected to shul_flow database.");
+});
+
 // Home Page
 app.route('/').get(function(req, res)
 {
@@ -27,8 +42,18 @@ app.route('/Register').get(function(req, res)
 // See Members Page (Data Retrieval)
 app.route('/See_Members').get(function(req, res)
 {
-   res.render('our_members', {
-       title: 'See Members'
+    connect.query("SELECT u.first_name, u.last_name, u.nusach_id \n\
+               FROM user_info u\n\
+               JOIN nusach_type n \n\
+               ON  u.nusach_id = n.nusach_id", function(err, results)
+    {
+        if (err) throw err;
+        
+        
+       res.render('our_members', {
+           title: 'See Members',
+           members: results
+       });
    }); 
 });
 
