@@ -42,9 +42,9 @@ app.route('/Register').get(function(req, res)
 // See Members Page (Data Retrieval)
 app.route('/See_Members').get(function(req, res)
 {
-    connect.query("SELECT u.first_name, u.last_name, u.nusach_id \n\
-               FROM user_info u\n\
-               JOIN nusach_type n \n\
+    connect.query("SELECT u.first_name, u.last_name, n.nusach_name \n\
+               FROM user_info u \n\
+               LEFT JOIN nusach_type n \n\
                ON  u.nusach_id = n.nusach_id", function(err, results)
     {
         if (err) throw err;
