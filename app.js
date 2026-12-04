@@ -11,6 +11,9 @@ app.use(express.urlencoded({ extended: false }));
 // Connect to DB
 var mysql = require('mysql');
 
+// for hashing passwords:
+var bcrypt = require('bcryptjs');
+
 var connect = mysql.createConnection({
     host: "localhost",
     user: "root",
@@ -38,6 +41,89 @@ app.route('/Register').get(function(req, res)
        title: 'Register'
    }); 
 });
+
+// Register Form Submission
+app.post('/Register', async function(req, res)
+{
+    var first_name = (req.body.first_name || '').trim();
+    var last_name = (req.body.last_name || '').trim();
+    var email = (req.body.email || '').trim();
+    var tel = req.body.tel;
+    var password = req.body.password;
+    var membership_type_id = req.body.membership_type_id;
+    var nusach_id = req.body.nusach_id;
+    
+    // Validate form information
+    if (!first_name || !last_name || !email ||
+        !tel || !password ||
+        first_name.length > 50 ||
+        last_name.length > 50 ||
+        email.length > 50 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !/^[0-9]{10}$/.test(tel) ||
+        !['1', '2'].includes(membership_type_id) ||
+        !['1', '2', '3'].includes(nusach_id) ||
+        req.body.email_communications !== 'Yes')
+    {
+        return res.render('register', {
+            title: 'Register',
+            errorMessage: 'Please complete all fields correctly.'
+        });
+    }
+
+    try {
+        // Hash password before saving to database
+        var password_hash = await bcrypt.hash(password, 10);
+
+        // Insert new member into database
+        var sql = "INSERT INTO user_info " +
+                  "(first_name, last_name, email, tel, password_hash, membership_type_id, nusach_id) " +
+                  "VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        connect.query(sql, [
+            first_name,
+            last_name,
+            email,
+            tel,
+            password_hash,
+            membership_type_id,
+            nusach_id
+        ], function(err, results)
+        {
+            if (err) {
+                if (err.code === 'ER_DUP_ENTRY') {
+                    return res.render('register', {
+                        title: 'Register',
+                        errorMessage: 'This email address is already registered.'
+                    });
+                }
+
+                console.log(err);
+
+                return res.render('register', {
+                    title: 'Register',
+                    errorMessage: 'Unable to register. Please try again.'
+                });
+            }
+
+            res.render('register', {
+                title: 'Register',
+                successMessage: 'You have registered successfully!'
+            });
+        });
+
+    } catch (err) {
+        console.log(err);
+
+        res.render('register', {
+            title: 'Register',
+            errorMessage: 'Unable to register. Please try again.'
+        });
+    }
+});
+
+
+
 
 // See Members Page (Data Retrieval)
 app.route('/See_Members').get(function(req, res)

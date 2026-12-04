@@ -1,57 +1,59 @@
 
 //- Register 
-   
-doctype html
-html
-    head
-        title Register
-        link(rel="stylesheet", href="/style.css")
-    body.forms-page    
-        block content 
-            div.forms
-                h1 Register
+extends layout
 
-                p Please fill in this form to become a member of our Shul.
 
-                form(action="/Register" method="POST")
-                    label(for="first_name") First Name:
-                    input#first_name(type="text" name="first_name" required)
+block content 
+    div.forms
+        h1 Register
 
-                    label(for="last_name") Last Name:
-                    input#last_name(type="text" name="last_name" required)
+        p Please fill in this form to become a member of our Shul.
 
-                    label(for="email") Email Address:
-                    input#email(type="email" name="email" required)
+        if successMessage
+            p(style="color: green;")= successMessage
 
-                    label(for="tel") Telephone Number:
-                    input#tel(
-                            type="tel" 
-                            name="tel" 
-                            pattern="[0-9]{10}" 
-                            maxlength="10" 
-                            inputmode="numeric" 
-                            title="Please enter exactly 10 digits only."
-                            required
-                        )
+        if errorMessage
+            p(style="color: red;")= errorMessage
 
-                    label(for="password") New Password:
-                    input#password(type="password" name="password" required)
+        form(action="/Register" method="POST")
+            label(for="first_name") First Name:
+            input#first_name(type="text" name="first_name" maxlength="50" required)
 
-                    label(for="membership_type_id") Membership Type:
-                    select#membership_type(name="membership_type" required)
-                        option(value="" disabled selected) Select Membership Type
-                        option(value="Family") Family
-                        option(value="Individual") Individual
+            label(for="last_name") Last Name:
+            input#last_name(type="text" name="last_name" maxlength="50" required)
 
-                    label(for="nusach_type") Preferred Nusach:
-                    select#nusach_type(name="nusach_type" required)
-                        option(value="" disabled selected) Select Nusach Type
-                        option(value="Ashkenaz") Ashkenaz
-                        option(value="Edot Hamizrach") Edot Hamizrach
-                        option(value="Sefard") Sefard
+            label(for="email") Email Address:
+            input#email(type="email" name="email" maxlength="50" required)
 
-                    label
-                        input(type="checkbox" name="email_communications" value="Yes" required)
-                        | By registering, you agree to receive email communications from our admins.
+            label(for="tel") Telephone Number:
+            input#tel(
+                    type="tel" 
+                    name="tel" 
+                    pattern="[0-9]{10}" 
+                    maxlength="10" 
+                    inputmode="numeric" 
+                    title="Please enter exactly 10 digits only."
+                    required
+                )
 
-                    button.submit-button(type="submit") Register
+            label(for="password") New Password:
+            input#password(type="password" name="password" required)
+
+            label(for="membership_type_id") Membership Type:
+            select#membership_type_id(name="membership_type_id" required)
+                option(value="" disabled selected) Select Membership Type
+                option(value="1") Individual
+                option(value="2") Family
+
+            label(for="nusach_id") Preferred Nusach:
+            select#nusach_id(name="nusach_id" required)
+                option(value="" disabled selected) Select Nusach Type
+                option(value="1") Edot HaMizrach
+                option(value="2") Ashkenaz
+                option(value="3") Sefard
+
+            label
+                input(type="checkbox" name="email_communications" value="Yes" required)
+                | By registering, you agree to receive email communications from our admins.
+
+            button.submit-button(type="submit") Register

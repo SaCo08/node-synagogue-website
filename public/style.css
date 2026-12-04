@@ -101,19 +101,8 @@ a {
     color: #0878bd;
 }
 
-/* All pages with forms */
-body.forms-page {
-    min-height: 100vh;
-    margin: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-}
-
 /* White box */
-body.forms-page .forms,
+.forms,
 .contact-form {
     display: block;
     width: 100%;
@@ -127,19 +116,19 @@ body.forms-page .forms,
 }
 
 /* Heading and instructions */
-body.forms-page .forms h1 {
+.forms h1 {
     text-align: center;
     color: #073b7a;
 }
 
-body.forms-page .forms p {
+.forms p {
     text-align: center;
     color: #666;
     margin-bottom: 25px;
 }
 
 /* Labels */
-body.forms-page .forms label, .contact-form label {
+.forms label, .contact-form label {
     display: block;
     margin-bottom: 7px;
     color: #333;
@@ -147,11 +136,11 @@ body.forms-page .forms label, .contact-form label {
 }
 
 /* Input fields */
-body.forms-page .forms input[type="text"],
-body.forms-page .forms input[type="email"],
-body.forms-page .forms input[type="tel"],
-body.forms-page .forms input[type="password"],
-body.forms-page .forms select,
+.forms input[type="text"],
+.forms input[type="email"],
+.forms input[type="tel"],
+.forms input[type="password"],
+.forms select,
 .contact-form input[type="text"],
 .contact-form input[type="email"],
 .contact-form textarea
@@ -167,7 +156,7 @@ body.forms-page .forms select,
 }
 
 /* Forms submit button */
-body.forms-page .forms .submit-button, .contact-form .submit-button {
+.forms .submit-button, .contact-form .submit-button {
     display: block;
     width: 100%;
     padding: 12px;
@@ -234,4 +223,9 @@ body.forms-page .forms .submit-button, .contact-form .submit-button {
     display: block;
     margin-top: 15px;
     border-radius: 12px;
+}
+
+/* Center the registration form */
+.forms {
+    margin: 0 auto;
 }
