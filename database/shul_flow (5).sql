@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 27, 2026 at 04:02 PM
+-- Generation Time: Dec 07, 2026 at 05:04 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -138,7 +138,16 @@ CREATE TABLE `user_info` (
 INSERT INTO `user_info` (`user_id`, `first_name`, `last_name`, `email`, `tel`, `password_hash`, `role_id`, `membership_type_id`, `nusach_id`) VALUES
 (1, 'Rivka', 'Aharoni', 'rivka@example.com', '000000000', '$2y$10$qRzc1GA5RFfGN7Sxs0AXROpPyHi4UL6RMvIC64Jxhx76xur4ihg32', 2, NULL, NULL),
 (9, 'Sarah', 'Cohen', 'sarah@example.com', '1111111111', '$2y$10$yY1ixwYtIygYNSSZW4f.fuSB2gpYo/Wcqln8ikf/Y/Qw0hiMK7LqC', 2, NULL, NULL),
-(10, 'Admin', 'Test', 'admin@example.com', '2222222222', '$2y$10$LiNtieoVjPwq5X3SewPGgO6pikZvrZ/eOTrjMMyxljiLPFs0V.uEu', 1, NULL, NULL);
+(10, 'Admin', 'Test', 'admin@example.com', '2222222222', '$2y$10$LiNtieoVjPwq5X3SewPGgO6pikZvrZ/eOTrjMMyxljiLPFs0V.uEu', 1, NULL, NULL),
+(11, 'Shana', 'Gold', 'shana@example.com', '4444444444', '$2y$10$9NRmkfSOH7CjSDHeqkEdjeCCMzaBcHqbF3XDD/UvLDlYdoQy5lUm6', 2, NULL, NULL),
+(12, 'Rachel', 'Levi', 'rachel@example.com', '5555555555', '$2y$10$XB5q1xA.lE7rTmO/ygjQQejOp7tVVkLZy./21VJNixt0NscJ4UJvO', 2, 2, 1),
+(13, 'Leah', 'Schwartz', 'leah@example.com', '6666666666', '$2y$10$tDPJKFDIpCJ8tkvjyjaAw.YgNANokemCume5U4vtnhaVij6AYVYF6', 2, 1, 2),
+(14, 'Shira', 'Goldman', 'shira@example.com', '6767676767', '$2b$10$xNONhi6rOrVQz6yRNsayAu4OKSBYrANUjUu.4iZN2jGPhd7n.eQPm', 2, 1, 2),
+(15, 'Bracha', 'Neeman', 'bracha@example.com', '9898989898', '$2b$10$hma7/W6WMYMmj5YTP4NnC.RiUtS/sQm17fD65BMsITD9gaJO5b9Ka', 2, 1, 1),
+(16, 'Tarri', 'Zar', 'tarri@example.com', '5555555555', '$2b$10$hFbVuiUw9MnHN2K9spb6guhJlhSY6WdHCcvxBpzUiRlmtoSBCEISm', 2, 2, 3),
+(17, 'Suzy', 'Bak', 'suzy@example.com', '3333333333', '$2b$10$VVq6AgQ4xQQ9iMc/MU/Z.uZwXxVNQfv1lvH0hklyZwyIyTnJpiVfK', 2, 2, 3),
+(18, 'Lauren', 'Weiss', 'lauren@example.com', '4444444444', '$2b$10$UAVDCdITts3vVLKg4D8vVexqaVZAf4Ff2q.Zws2Cps2Oohk00qp..', 2, 1, 2),
+(19, 'Galit', 'Ami', 'galit@example.com', '4444444444', '$2b$10$reGx.LIpP6zwPTjuJUDBTuBZbpwGfdPxJL6eyOvYbH8gS8NOwHUzK', 2, 2, 1);
 
 --
 -- Indexes for dumped tables
@@ -228,7 +237,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `user_info`
 --
 ALTER TABLE `user_info`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- Constraints for dumped tables
